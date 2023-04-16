@@ -7,8 +7,9 @@ e.g: when you have alot of sub commands and want to add `/<command> help`
 this can be done automatically by adding a helper provider
 
 ## Implementing Help Provider
+Create a class and simply implement the interface `CommandHelpProvider` 
 
-Here's the example explaining everything you need to know
+Here's the example explaining other things you need to know
 ```java
 public final class TestCommandHelpProvider implements CommandHelpProvider {
 
