@@ -4,27 +4,26 @@ All commands in mCommands are created using 1 way which is the builder way !
 ## Command Creation Example:
 ```java
 
-		var cmd = Command.builder(commandManager, "test")
-						.info(new CommandInfo("test.perm", "Test cmd", "t"))
-						.requirement(SpigotCommandRequirement.ONLY_PLAYER_EXECUTABLE)
-						.syntax((sender, context) -> {
+var cmd = Command.builder(commandManager, "test")
+	.info(new CommandInfo("test.perm", "Test cmd", "t"))
+	.requirement(SpigotCommandRequirement.ONLY_PLAYER_EXECUTABLE)
+	.syntax((sender, context) -> {
 
-								String name = context.getArgument("name");
-								String permission = context.getArgument("perm");
-								Boolean value = context.getArgument("value");
+		String name = context.getArgument("name");
+		String permission = context.getArgument("perm");
+		Boolean value = context.getArgument("value");
 
-								if (context.flags().isPresent("silent"))
-									sender.sendMessage(ChatColor.RED + "Silently trying to change permission >:D ?");
+		if (context.flags().isPresent("silent"))
+		   sender.sendMessage(ChatColor.RED + "Silently trying to change permission >:D ?");
 								
-								if (name != null && permission != null)
-									sender.sendMessage("Name => " + name + ", Permission => " + permission + ", Value => " + value);
+		if (name != null && permission != null)
+		   sender.sendMessage("Name => " + name + ", Permission => " + permission + ", Value => " + value);
 								
-						}, SyntaxFlags.of("silent"),
-										Argument.literal("user"), Argument.word("name"), Argument.literal("permission"),
-										Argument.literal("set"), Argument.word("perm"), Argument.Boolean("value")
-														.asOptional(true).setDefaultValue(true))
-						.defaultExecutor((sender, context) -> sender.sendMessage("Default Execution !"))
-						.build();
+	}, SyntaxFlags.of("silent"),
+		Argument.literal("user"), Argument.word("name"), Argument.literal("permission"),
+		Argument.literal("set"), Argument.word("perm"), Argument.Boolean("value").asOptional(true).setDefaultValue(true))
+	.defaultExecutor((sender, context) -> sender.sendMessage("Default Execution !"))
+	.build();
 ```
 
 ## Command Info
