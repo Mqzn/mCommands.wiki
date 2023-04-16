@@ -5,6 +5,9 @@ by defining whether it's `SYNC` or `ASYNC`
 You can easily do that by adding the type of coordination
 as the 2nd parameter in your command manager constructor
 
+## Synchronous Command Execution Coordinator
+It's by default `SYNC`
+
 ## Asynchronous Command Execution Coordinator example:
 ```java
 private SpigotCommandManager commandManager;
@@ -15,5 +18,3 @@ public void onEnable() {
 // now all commands will be executed asynchronously !
 }
 ```
-## Synchronous Command Execution Coordinator
-It's by default `SYNC`
