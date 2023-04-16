@@ -15,9 +15,9 @@ This is the official wiki for mCommands
 
 6- [Commands Annotations](https://github.com/Mqzn/mCommands/wiki/Annotated-Commands) </br>
 
-7- [Command Help Provider](https://github.com/Mqzn/mCommands/wiki/Command-Help-Provider) </br>
+7- [Custom Command Arguments](https://github.com/Mqzn/mCommands/wiki/Custom-Command-Arguments)
 
-8- [Custom Command Arguments](https://github.com/Mqzn/mCommands/wiki/Custom-Command-Arguments)
+8- [Command Help Provider](https://github.com/Mqzn/mCommands/wiki/Command-Help-Provider) </br>
 
 I hope this wiki was helpful for you
 If you have any questions, contact me via my discord `Mqzen#0001`
