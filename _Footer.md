@@ -1,0 +1,1 @@
+I hope this wiki helped you with learning how to fully utilize mCommands
