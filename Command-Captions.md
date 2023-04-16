@@ -24,3 +24,18 @@ example:
 ```java
 commandManager.captionRegistry().registerCaption(errorCaption);
 ```
+
+## Sending captions
+
+You can easily send (custom) captions by doing this:
+```java
+commandManager.captionRegistry().sendCaption(sender, context, key);
+```
+
+### Captions Exceptions
+Sometimes captions may be based on command exceptions which already have a message to the user
+note: the exception must extend the class `CommandException`
+Here's an example on how to send caption due to an exception, 
+```java
+commandManager.captionRegistry().sendCaption(sender, context, exception, key);
+```
