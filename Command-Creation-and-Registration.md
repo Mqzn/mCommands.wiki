@@ -56,7 +56,7 @@ public class CustomCommandRequirement implements SpigotCommandRequirement {
 }
 ```
 
-for more information about captions page [Captions](https://captions.com)
+for more information about captions page [Captions](https://github.com/Mqzn/mCommands/wiki/Command-Captions)
 
 ## Command Syntax Declaration
 A command syntax is the syntax for execution of the command 
@@ -70,7 +70,7 @@ Optional steps:
 You can define flags that can be used in that syntax, in which these flags **ARE REGISTERED** in the command manager's flag registry,
 using `SyntaxFlags.of(//your flags here)` so that, the 2nd parameter in `Command.Builder#syntax()` parameter is an array of flag names
 
-Check out [Flags](https://flags.com) page for more details about flags.
+Check out [Flags](https://github.com/Mqzn/mCommands/wiki/Command-Flags) page for more details about flags.
 
 ## Command Default Execution
 It's the execution that is executed when there's no arguments provided in the context provided by the command sender
