@@ -17,7 +17,7 @@ This is the official wiki for mCommands
 
 7- [Command Help Provider](https://github.com/Mqzn/mCommands/wiki/Command-Help-Provider) </br>
 
-8- 
+8- [Custom Command Arguments](https://github.com/Mqzn/mCommands/wiki/Custom-Command-Arguments)
 
 I hope this wiki was helpful for you
 If you have any questions, contact me via my discord `Mqzen#0001`
