@@ -53,7 +53,8 @@ public class CustomCommandRequirement implements SpigotCommandRequirement {
 		return null;
 	}
 	
-}```
+}
+```
 
 for more information about captions page [Captions](https://captions.com)
 
