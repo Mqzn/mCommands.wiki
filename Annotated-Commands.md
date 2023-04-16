@@ -101,4 +101,9 @@ public void print(@NotNull CommandSender sender, @NotNull @Arg(id="value") Strin
 in this example, you have declared that a flag with the name 'silent' can be present/used
 the boolean param to allow you to check if the flag is present !
 
-
+## Registering the command
+You can easily register the command by calling `AnnotationParser#parse`
+example:
+```java
+parser.parse(new YourAnnotatedCommand());
+```
