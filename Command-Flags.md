@@ -10,3 +10,7 @@ commandManager.flagRegistry().registerFlag(
 				.aliases("s", "sN")
 				.build());
 ```
+First parameter in `info()` is the permission of the flag, while 
+the second one is for the description of the flag
+
+You can specify an alias of the flag which will be used to detect the usage of that flag.
