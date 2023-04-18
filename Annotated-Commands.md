@@ -81,7 +81,6 @@ public class CustomSender {
 To demonstrate a simple example on how to achieve this:
 ```java
 @Command(name = "testc")
-@Cooldown(value = 5, unit = TimeUnit.SECONDS) //5 seconds
 public class TestAnnotationCommand {
 
 	@CommandSyntaxMeta(syntax = "testasub", senderType = CustomSender.class)
