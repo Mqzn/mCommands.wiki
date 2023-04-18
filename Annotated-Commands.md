@@ -59,7 +59,26 @@ all what you have to do is set the senderType in the annotation `@CommandSyntaxM
 to the class type of the sender you want and MAKE SURE that the first parameter of your syntax
 methd is the same type of the sender type declared in the annotation, otherwise it could cause issues.
 
-here's a simple example:
+Using this custom sender class:
+```java
+public class CustomSender {
+
+
+	@NotNull
+	private final CommandSender sender;
+
+	public CustomSender(@NotNull CommandSender sender) {
+		this.sender = sender;
+	}
+
+	public void sendWoo() {
+		sender.sendMessage("WOOOOOOO");
+	}
+
+}
+```
+
+To demonstrate a simple example on how to achieve this:
 ```java
 @Command(name = "testc")
 @Cooldown(value = 5, unit = TimeUnit.SECONDS) //5 seconds
