@@ -29,6 +29,17 @@ public class TestAnnotationCommand  {
 ```
 You can set the command requirements using the classes that implement `CommandRequirement`
 
+## Command Cooldown
+You can easily set cooldown for a command using the annotation `@Cooldown`
+here's an example:
+```java
+@Command(name = "testc")
+@Cooldown(value = 5, unit = TimeUnit.SECONDS) //5 seconds
+public class TestAnnotationCommand {
+
+}
+```
+
 ## Default Execution Annotation
 Annotate a void method with `@Default` , in which that method must have only 1 parameter which is the sender parameter.
 ```java
