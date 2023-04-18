@@ -5,25 +5,17 @@ All commands in mCommands are created using 1 way which is the builder way !
 ```java
 
 var cmd = Command.builder(commandManager, "test")
-	.info(new CommandInfo("test.perm", "Test cmd", "t"))
-	.requirement(SpigotCommandRequirement.ONLY_PLAYER_EXECUTABLE)
-	.syntax((sender, context) -> {
-
-		String name = context.getArgument("name");
-		String permission = context.getArgument("perm");
-		Boolean value = context.getArgument("value");
-
-		if (context.flags().isPresent("silent"))
-		   sender.sendMessage(ChatColor.RED + "Silently trying to change permission >:D ?");
-								
-		if (name != null && permission != null)
-		   sender.sendMessage("Name => " + name + ", Permission => " + permission + ", Value => " + value);
-								
-	}, SyntaxFlags.of("silent"),
-		Argument.literal("user"), Argument.word("name"), Argument.literal("permission"),
-		Argument.literal("set"), Argument.word("perm"), Argument.Boolean("value").asOptional(true).setDefaultValue(true))
-	.defaultExecutor((sender, context) -> sender.sendMessage("Default Execution !"))
-	.build();
+		.info(new CommandInfo("test.perm", "Test cmd", "testis"))
+		.requirement(SpigotCommandRequirement.ONLY_PLAYER_EXECUTABLE)
+		.syntax(
+                SpigotCommandSyntaxBuilder.builder(CustomSender.class, "test")
+		.argument(Argument.literal("testsub"))
+		.execute((sender, context) -> {
+		  sender.sendWoo();
+		}).build()
+                )
+		.defaultExecutor((s, context) -> s.sendMessage("OMG NO ARGS !"))
+		.build();
 ```
 
 ## Command Info
@@ -62,12 +54,42 @@ A command syntax is the syntax for execution of the command
 a command can have multiple syntaxes which can act as subcommands
 
 creating a syntax requires several steps.
-first step: is defining the execution of that syntax (`(sender, context) -> {//execute here}`)
-second step: is defining the arguments of that syntax 
+first step: is initiating the builder  of that syntax (could be `SpigotCommandSyntaxBuilder#builder` or `BungeeCommandSyntaxBuilder#builder`)
+second step: is declaring the information of this syntax such as **the type of the sender, and the execution**
 
 Optional steps:
+You can choose to define custom senders in syntax.however, if you don't choose to define a custom sender, then don't worry , the command sender
+type is the **original sender type** of the platform by default
+
+Let's use this example of a custom sender class:
+```java
+public class CustomSender {
+
+
+	@NotNull
+	private final CommandSender sender;
+
+	public CustomSender(@NotNull CommandSender sender) {
+		this.sender = sender;
+	}
+
+	public void sendWoo() {
+		sender.sendMessage("WOOOOOOO");
+	}
+
+}
+```
+
+if you choose to define a custom sender, that custom sender type MUST BE REGISTERED in your command manager's sender provider registry
+to do that you should do this before creating the command like this:
+```java
+	commandManager.senderProviderRegistry()
+		.registerSenderProvider(CustomSender.class, CustomSender::new);
+
+```
+
 You can define flags that can be used in that syntax, in which these flags **ARE REGISTERED** in the command manager's flag registry,
-using `SyntaxFlags.of(//your flags here)` so that, the 2nd parameter in `Command.Builder#syntax()` parameter is an array of flag names
+using `SyntaxFlags.of(//your flags here)`.
 
 Check out [Flags](https://github.com/Mqzn/mCommands/wiki/Command-Flags) page for more details about flags.
 
