@@ -19,7 +19,7 @@ This is the official wiki for mCommands
 
 8- [Command Help Provider](https://github.com/Mqzn/mCommands/wiki/Command-Help-Provider) </br>
 
-9- [Command Suggestions] (https://github.com/Mqzn/mCommands/wiki/Command-Suggestions) </br>
+9- [Command Suggestions](https://github.com/Mqzn/mCommands/wiki/Command-Suggestions) </br>
 
 I hope this wiki was helpful for you
 If you have any questions, contact me via my discord `Mqzen#0001`
