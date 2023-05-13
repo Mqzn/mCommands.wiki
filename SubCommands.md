@@ -8,7 +8,7 @@ to be executed under it's name.
 It's simple, all what you got to do is to initialize the builder of your platform by using `<Platform>SubCommandBuilder#builder()`
 Here's a simple example using the `mCommands-spigot` platform:
 
-```
+```java
                var sub1 = SpigotSubCommandBuilder.builder("test","sub1")
 						.argument(Argument.word("username"))
 						.children("sub2")
@@ -51,7 +51,8 @@ The same way above can be done using annotations in your annotated command class
 
 Here's a simple example of the aannotatted `Command` class:
 
-```
+```java
+
 @Command(name = "example")
 @SubCommand(value = TestSub1.class)
 @SubCommand(value = TestSub2.class)
@@ -75,7 +76,8 @@ Finally, in the `@Syntax` annotation, you must provide the syntax **(The CHILD s
 **Here are few examples to help you out understand:**
 
 _Creating subcommand **`sub1`**_
-```
+```java
+
 @SubCommandInfo(name = "sub1", children = TestSub2.class, aliases = "s1")
 @Syntax(syntax = "<username>")
 public final class TestSub1 {
@@ -90,7 +92,8 @@ public final class TestSub1 {
 ```
 
 _Creating subcommand **`sub2`**_
-```
+```java
+
 @SubCommandInfo(name = "sub2", aliases = "s2", parent = TestSub1.class, children = TestSub3.class)
 @Syntax(syntax = "<num>")
 public final class TestSub2 {
@@ -106,7 +109,8 @@ public final class TestSub2 {
 ```
 
 _Creating subcommand **`sub3`**_
-```
+```java
+
 @SubCommandInfo(name = "sub3", parent = TestSub2.class)
 @Syntax(syntax = "<address>")
 public class TestSub3 {
