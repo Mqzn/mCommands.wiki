@@ -21,5 +21,6 @@ This is the official wiki for mCommands
 
 9- [Command Suggestions](https://github.com/Mqzn/mCommands/wiki/Command-Suggestions) </br>
 
+10- [Command SubCommands](https://github.com/Mqzn/mCommands/wiki/SubCommands) </br>
 I hope this wiki was helpful for you
 If you have any questions, contact me via my discord `Mqzen#0001`
