@@ -100,7 +100,7 @@ also check if the argument id(in the `@Arg` of the parameter is matching with it
 
 Example:
 ```java
-@CommandSyntaxMeta(syntax = "print <value>", permission = "test.print", description = "Prints a value in console !")
+@Syntax(syntax = "print <value>", permission = "test.print", description = "Prints a value in console !")
 public void print(@NotNull CommandSender sender, @NotNull @Arg(id="value") String value) {
    sender.sendMessage("Printed value '" + value + "'");
 }
@@ -112,7 +112,7 @@ In the syntax, the 'print' arg is a literal, while '<value>' isn't !
 Some times you need to specify an argument that is greedy (can consume the arguments after it)
 here's an example :
 ```java
-@CommandSyntaxMeta(syntax = "broadcast <message>", permission = "test.broadcast", description = "Broadcasts a message !")
+@Syntax(syntax = "broadcast <message>", permission = "test.broadcast", description = "Broadcasts a message !")
 public void broadcast(@NotNull CommandSender sender, @NotNull @Arg(id="message") @Greedy String message) {
 
    //broadcasting the message
@@ -126,7 +126,7 @@ your command method, by annotating the parameter with `@Range`
 
 here's an example:
 ```java
-@CommandSyntaxMeta(syntax = "setprice <price>")
+@Syntax(syntax = "setprice <price>")
 public void setPrice(@NotNull CommandSender sender, @Arg(id="price") @Range(min = "1.0", max = "101.5") double price) {
    sender.sendMessage("Changed price to " + price);
 }
