@@ -50,12 +50,12 @@ public void defaultExecution(@NotNull CommandSender sender) {
 ```
 
 ## Creating Annotated syntax
-Simply by creating a void method and annotating it with `@CommandSyntaxMeta` then fill the params of the annotation
+Simply by creating a void method and annotating it with `@Syntax` then fill the params of the annotation
 **FIRST PARAMETER MUST BE THE TYPE OF THE COMMAND SENDER !**
 
 ### Custom Command Senders
 To declare your own command sender, it's really simple !
-all what you have to do is set the senderType in the annotation `@CommandSyntaxMeta`
+all what you have to do is set the senderType in the annotation `@Syntax`
 to the class type of the sender you want and MAKE SURE that the first parameter of your syntax
 methd is the same type of the sender type declared in the annotation, otherwise it could cause issues.
 
@@ -83,7 +83,7 @@ To demonstrate a simple example on how to achieve this:
 @Command(name = "testc")
 public class TestAnnotationCommand {
 
-	@CommandSyntaxMeta(syntax = "testasub", senderType = CustomSender.class)
+	@Syntax(syntax = "testasub", senderType = CustomSender.class)
 	public void testASub(@NotNull CustomSender sender) {
 		sender.sendWoo();
 	}
@@ -94,7 +94,7 @@ public class TestAnnotationCommand {
 
 ### Syntax Arguments
 To create arguments properly, you must do two things:
-1- make sure the syntax in the annotation `@CommandSyntaxMeta` is properly matching with the parameters
+1- make sure the syntax in the annotation `@Syntax` is properly matching with the parameters
 also check if the argument id(in the `@Arg` of the parameter is matching with it's name in the syntax
 (Argument literals should NOT considered into the parameters, where a literal an argument that has 1 only value)
 
@@ -137,7 +137,7 @@ In your command method, add a parameter with type `boolean` and annotate that pa
 with the annotation `@Flag` and specify the flag name
 
 ```java
-@CommandSyntaxMeta(syntax = "print <value>", permission = "test.print", description = "Prints a value in console !")
+@Syntax(syntax = "print <value>", permission = "test.print", description = "Prints a value in console !")
 public void print(@NotNull CommandSender sender, @NotNull @Arg(id="value") String value, @Flag(name = "silent") boolean silent) {
    String msg = "Printed value '" + value + "'";
 
