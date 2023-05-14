@@ -14,7 +14,7 @@ private SpigotCommandManager commandManager;
 
 @Override
 public void onEnable() {
-   commandManager = new SpigotCommandManager(this, , CommandExecutionCoordinator.Type.ASYNC);
+   commandManager = new SpigotCommandManager(this, CommandExecutionCoordinator.Type.ASYNC);
 // now all commands will be executed asynchronously !
 }
 ```
