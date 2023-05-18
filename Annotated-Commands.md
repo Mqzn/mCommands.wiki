@@ -50,12 +50,12 @@ public void defaultExecution(@NotNull CommandSender sender) {
 ```
 
 ## Creating Annotated syntax
-Simply by creating a void method and annotating it with `@Syntax` then fill the params of the annotation
+Simply by creating a void method and annotating it with `@ExecutionMeta` then fill the params of the annotation
 **FIRST PARAMETER MUST BE THE TYPE OF THE COMMAND SENDER !**
 
 ### Custom Command Senders
 To declare your own command sender, it's really simple !
-all what you have to do is set the senderType in the annotation `@Syntax`
+all what you have to do is set the senderType in the annotation `@ExecutionMeta`
 to the class type of the sender you want and MAKE SURE that the first parameter of your syntax
 methd is the same type of the sender type declared in the annotation, otherwise it could cause issues.
 
@@ -83,7 +83,7 @@ To demonstrate a simple example on how to achieve this:
 @Command(name = "testc")
 public class TestAnnotationCommand {
 
-	@Syntax(syntax = "testasub", senderType = CustomSender.class)
+	@ExecutionMeta(syntax = "testasub", senderType = CustomSender.class)
 	public void testASub(@NotNull CustomSender sender) {
 		sender.sendWoo();
 	}
@@ -94,13 +94,13 @@ public class TestAnnotationCommand {
 
 ### Syntax Arguments
 To create arguments properly, you must do two things:
-1- make sure the syntax in the annotation `@Syntax` is properly matching with the parameters
+1- make sure the syntax in the annotation `@ExecutionMeta` is properly matching with the parameters
 also check if the argument id(in the `@Arg` of the parameter is matching with it's name in the syntax
 (Argument literals should NOT considered into the parameters, where a literal an argument that has 1 only value)
 
 Example:
 ```java
-@Syntax(syntax = "print <value>", permission = "test.print", description = "Prints a value in console !")
+@ExecutionMeta(syntax = "print <value>", permission = "test.print", description = "Prints a value in console !")
 public void print(@NotNull CommandSender sender, @NotNull @Arg(id="value") String value) {
    sender.sendMessage("Printed value '" + value + "'");
 }
@@ -112,7 +112,7 @@ In the syntax, the 'print' arg is a literal, while '<value>' isn't !
 Some times you need to specify an argument that is greedy (can consume the arguments after it)
 here's an example :
 ```java
-@Syntax(syntax = "broadcast <message>", permission = "test.broadcast", description = "Broadcasts a message !")
+@ExecutionMeta(syntax = "broadcast <message>", permission = "test.broadcast", description = "Broadcasts a message !")
 public void broadcast(@NotNull CommandSender sender, @NotNull @Arg(id="message") @Greedy String message) {
 
    //broadcasting the message
@@ -126,7 +126,7 @@ your command method, by annotating the parameter with `@Range`
 
 here's an example:
 ```java
-@Syntax(syntax = "setprice <price>")
+@ExecutionMeta(syntax = "setprice <price>")
 public void setPrice(@NotNull CommandSender sender, @Arg(id="price") @Range(min = "1.0", max = "101.5") double price) {
    sender.sendMessage("Changed price to " + price);
 }
@@ -137,7 +137,7 @@ In your command method, add a parameter with type `boolean` and annotate that pa
 with the annotation `@Flag` and specify the flag name
 
 ```java
-@Syntax(syntax = "print <value>", permission = "test.print", description = "Prints a value in console !")
+@ExecutionMeta(syntax = "print <value>", permission = "test.print", description = "Prints a value in console !")
 public void print(@NotNull CommandSender sender, @NotNull @Arg(id="value") String value, @Flag(name = "silent") boolean silent) {
    String msg = "Printed value '" + value + "'";
 
