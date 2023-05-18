@@ -64,14 +64,14 @@ public class TestAnnotatedCommand {
 ```
 
 To create a sub command class using annotations,
-the class must be annotated with BOTH `@Syntax` and `@SubCommandInfo`
+the class must be annotated with BOTH `@ExecutionMeta` and `@SubCommandInfo`
 or else an exception will be thrown.
 
 Moreover, you must create a method called `execute` and annotate it with `@SubCommandExecution`.
 Furthermore, you can specify a parent subcommand if there's and also you can specify children for this sub command
 in the `@SubCommandInfo` and you can also specify aliases for this subcommand.
 
-Finally, in the `@Syntax` annotation, you must provide the syntax **(The CHILD subcommand arguments ONLY)** and you can also provide other optional details about the subcommand such as description and permission.
+Finally, in the `@ExecutionMeta` annotation, you must provide the syntax **(The CHILD subcommand arguments ONLY)** and you can also provide other optional details about the subcommand such as description and permission.
 
 **Here are few examples to help you out understand:**
 
@@ -79,11 +79,11 @@ _Creating subcommand **`sub1`**_
 ```java
 
 @SubCommandInfo(name = "sub1", children = TestSub2.class, aliases = "s1")
-@Syntax(syntax = "<username>")
+@ExecutionMeta(syntax = "<username>")
 public final class TestSub1 {
 
 	@SubCommandExecution
-	public void execute(YourSenderType sender, /*can be specified in the @Syntax*/
+	public void execute(YourSenderType sender, /*can be specified in the @ExecutionMeta*/
 	                    @Arg(id = "username") String username) {
 		System.out.println("Executing sub 1 for user '" + username + "'");
 	}
@@ -95,11 +95,11 @@ _Creating subcommand **`sub2`**_
 ```java
 
 @SubCommandInfo(name = "sub2", aliases = "s2", parent = TestSub1.class, children = TestSub3.class)
-@Syntax(syntax = "<num>")
+@ExecutionMeta(syntax = "<num>")
 public final class TestSub2 {
 
 	@SubCommandExecution
-	public void execute(YourSenderType sender, /*can be specified in the @Syntax*/
+	public void execute(YourSenderType sender, /*can be specified in the @ExecutionMeta*/
 	                    @Arg(id = "username") String userName,
 	                    @Arg(id = "num") int num) {
 		System.out.println("Executing sub 2 using user = " + userName + ", number= '" + num + "'");
@@ -112,11 +112,11 @@ _Creating subcommand **`sub3`**_
 ```java
 
 @SubCommandInfo(name = "sub3", parent = TestSub2.class)
-@Syntax(syntax = "<address>")
+@ExecutionMeta(syntax = "<address>")
 public class TestSub3 {
 
 	@SubCommandExecution
-	public void execute(YourSenderType sender, /*can be specified in the @Syntax*/
+	public void execute(YourSenderType sender, /*can be specified in the @ExecutionMeta*/
 	                    @Arg(id = "username") String username,
 			    @Arg(id = "num") int num,
 	                    @Arg(id = "address") String address) {
