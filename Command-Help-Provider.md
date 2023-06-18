@@ -61,7 +61,7 @@ Here's an example:
 	public ItemPageTextDisplayer<CommandSender, CommandSyntax<CommandSender>> syntaxDisplayer(@NotNull CommandManager<?, CommandSender> manager,
 	                                                                                          @NotNull Command<CommandSender> command, 
 	                                                                                          @NotNull CommandHelpStyle<CommandSender> provider) {
-		//return new TestCommandSyntaxPageDisplayer<>(manager, command, provider);
+		return new TestCommandSyntaxPageDisplayer<>(manager, command, provider);
 	}
 ```
 
