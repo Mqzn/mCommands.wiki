@@ -1,5 +1,3 @@
-# Command Help Provider **(BETA)**
-
 From it's name, it's a way to provide or define how the help topic of a command 
 is displayed to the sender.
 
