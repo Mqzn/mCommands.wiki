@@ -14,7 +14,7 @@ Create a class and simply implement the interface `CommandHelpProvider`
 
 Here's the example (using spigot platform) explaining other things you need to know
 ``` java
-public final class TestCommandHelpProvider implements SpigotCommandHelpProvider {
+public final class TestCommandHelpProvider implements SpigotCommandHelpProvider //or just CommandHelpProvider<CommandSender> {
 	
 	/**
 	 * The menu style of the command help
