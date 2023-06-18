@@ -9,7 +9,7 @@ var cmd = Command.builder(commandManager, "test")
 	.requirement(SpigotCommandRequirement.ONLY_PLAYER_EXECUTABLE)
 	.cooldown(new CommandCooldown(5, TimeUnit.MINUTES))
 	.syntax(
-          SpigotCommandSyntaxBuilder.builder(CustomSender.class, "test")
+          SpigotCommandSyntaxBuilder.builder(commandManager, CustomSender.class, "test")
 	  .argument(Argument.literal("testsub"))
 	  .execute((sender, context) -> {
 		sender.sendWoo();
