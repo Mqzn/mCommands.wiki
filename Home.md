@@ -19,7 +19,7 @@ It's recommended to follow the guide below **IN ORDER**
 
 7- [Custom Command Arguments](https://github.com/Mqzn/mCommands/wiki/Custom-Command-Arguments) -> Working with your own custom arguments
 
-8- [Command Help Provider](https://github.com/Mqzn/mCommands/wiki/Command-Help-Provider) -> Automated Command Help menu</br>
+8- [Command Help Provider](https://github.com/Mqzn/mCommands/wiki/Command-Help-Provider-(BETA)) -> Automated Command Help menu</br>
 
 9- [Command Suggestions](https://github.com/Mqzn/mCommands/wiki/Command-Suggestions) -> Tab completion for commands</br>
 
