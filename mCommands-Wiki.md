@@ -1,4 +1,4 @@
-# mCommands Wiki
+
 This is the official wiki for mCommands </br>
 
 It's recommended to follow the guide below **IN ORDER**
