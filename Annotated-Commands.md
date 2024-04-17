@@ -11,7 +11,7 @@ private AnnotationParser<CommandSender> parser;
 @Override
 public void onEnable() {
 
-   commandManager = new SpigotCommandManager(this, CommandExecutionCoordinator.Type.ASYNC);
+   commandManager = new SpigotCommandManager(this);
    parser = new AnnotationParser<>(commandManager);
 }
 ```
@@ -22,11 +22,12 @@ you must include the annotation `@Command` at the top of the class
 ```java
 import io.github.mqzn.commands.annotations.Command;
 
-@Command(name = "test", permission = "", description = "", aliases = "t", requirements = CustomCommandRequirement.class)
+@Command(name = "test", executionType = CommandExecutionRequirement.Type.ASYNC permission = "", description = "", aliases = "t", requirements = CustomCommandRequirement.class)
 public class TestAnnotationCommand  {
 	
 }
 ```
+Since version 1.1.5, you can now specify each command's `execution-type` to be async or sync instead of a general execution-type in older versions.
 You can set the command requirements using the classes that implement `CommandRequirement`
 
 ## Command Cooldown
@@ -41,17 +42,18 @@ public class TestAnnotationCommand {
 ```
 
 ## Default Execution Annotation
-Annotate a void method with `@Default` , in which that method must have only 1 parameter which is the sender parameter.
+Annotate a void method with `@Default` , in which that method must have only 2 parameters which are the sender parameter and the raw args parameter.
 ```java
 @Default
-public void defaultExecution(@NotNull CommandSender sender) {
+public void defaultExecution(@NotNull CommandSender sender, @NotNull CommandArgs args) {
    //default execution
 }
 ```
 
 ## Creating Annotated syntax
-Simply by creating a void method and annotating it with `@ExecutionMeta` then fill the params of the annotation
-**FIRST PARAMETER MUST BE THE TYPE OF THE COMMAND SENDER !**
+Simply by creating a void method and annotating it with `@ExecutionMeta` then fill the params of the annotation <br>
+**FIRST PARAMETER MUST BE THE TYPE OF THE COMMAND SENDER !** <br>
+**SECOND PARAMETER MUST BE `CommandArgs`**
 
 ### Custom Command Senders
 To declare your own command sender, it's really simple !
@@ -84,7 +86,7 @@ To demonstrate a simple example on how to achieve this:
 public class TestAnnotationCommand {
 
 	@ExecutionMeta(syntax = "testasub", senderType = CustomSender.class)
-	public void testASub(@NotNull CustomSender sender) {
+	public void testASub(@NotNull CustomSender sender, @NotNull CommandArgs args) {
 		sender.sendWoo();
 	}
 
@@ -101,7 +103,7 @@ also check if the argument id(in the `@Arg` of the parameter is matching with it
 Example:
 ```java
 @ExecutionMeta(syntax = "print <value>", permission = "test.print", description = "Prints a value in console !")
-public void print(@NotNull CommandSender sender, @NotNull @Arg(id="value") String value) {
+public void print(@NotNull CommandSender sender, @NotNull CommandArgs rawArgs, @NotNull @Arg(id="value") String value) {
    sender.sendMessage("Printed value '" + value + "'");
 }
 ```
@@ -113,7 +115,7 @@ Some times you need to specify an argument that is greedy (can consume the argum
 here's an example :
 ```java
 @ExecutionMeta(syntax = "broadcast <message>", permission = "test.broadcast", description = "Broadcasts a message !")
-public void broadcast(@NotNull CommandSender sender, @NotNull @Arg(id="message") @Greedy String message) {
+public void broadcast(@NotNull CommandSender sender, @NotNull CommandArgs rawArgs, @NotNull @Arg(id="message") @Greedy String message) {
 
    //broadcasting the message
    Bukkit.broadcastMessage(message);
@@ -127,7 +129,7 @@ your command method, by annotating the parameter with `@Range`
 here's an example:
 ```java
 @ExecutionMeta(syntax = "setprice <price>")
-public void setPrice(@NotNull CommandSender sender, @Arg(id="price") @Range(min = "1.0", max = "101.5") double price) {
+public void setPrice(@NotNull CommandSender sender, @NotNull CommandArgs rawArgs, @Arg(id="price") @Range(min = "1.0", max = "101.5") double price) {
    sender.sendMessage("Changed price to " + price);
 }
 ```
@@ -138,7 +140,8 @@ with the annotation `@Flag` and specify the flag name
 
 ```java
 @ExecutionMeta(syntax = "print <value>", permission = "test.print", description = "Prints a value in console !")
-public void print(@NotNull CommandSender sender, @NotNull @Arg(id="value") String value, @Flag(name = "silent") boolean silent) {
+public void print(@NotNull CommandSender sender, @NotNull CommandArgs rawArgs,
+ @NotNull @Arg(id="value") String value, @Flag(name = "silent") boolean silent) {
    String msg = "Printed value '" + value + "'";
 
    if(silent)
