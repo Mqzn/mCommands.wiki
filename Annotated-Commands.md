@@ -22,7 +22,7 @@ you must include the annotation `@Command` at the top of the class
 ```java
 import io.github.mqzn.commands.annotations.Command;
 
-@Command(name = "test", executionType = CommandExecutionRequirement.Type.ASYNC permission = "", description = "", aliases = "t", requirements = CustomCommandRequirement.class)
+@Command(name = "test", executionType = CommandExecutionRequirement.Type.ASYNC, permission = "", description = "", aliases = "t", requirements = CustomCommandRequirement.class)
 public class TestAnnotationCommand  {
 	
 }
@@ -82,7 +82,7 @@ public class CustomSender {
 
 To demonstrate a simple example on how to achieve this:
 ```java
-@Command(name = "testc")
+@Command(name = "testc", executionType = CommandExecutionRequirement.Type.ASYNC) //execution-type by default is SYNC
 public class TestAnnotationCommand {
 
 	@ExecutionMeta(syntax = "testasub", senderType = CustomSender.class)
