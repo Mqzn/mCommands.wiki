@@ -8,6 +8,7 @@ var cmd = Command.builder(commandManager, "test")
 	.info(new CommandInfo("test.perm", "Test cmd", "testis"))
 	.requirement(SpigotCommandRequirement.ONLY_PLAYER_EXECUTABLE)
 	.cooldown(new CommandCooldown(5, TimeUnit.MINUTES))
+        .coordination(CommandExecutionCoordinator.Type.ASYNC)
 	.syntax(
           SpigotCommandSyntaxBuilder.builder(commandManager, CustomSender.class, "test")
 	  .argument(Argument.literal("testsub"))
